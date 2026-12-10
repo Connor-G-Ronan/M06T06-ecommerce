@@ -1,0 +1,15 @@
+{% extends 'store/base.html' %}
+{% block content %}
+    <h1>Our Stores</h1>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    {% for store in stores %}
+        <div class="product-card">
+            <h3><a href="{% url 'store_detail' store.pk %}">{{ store.name }}</a></h3>
+            <p>{{ store.description }}</p>
+            <a href="{% url 'store_detail' store.pk %}" class="button">View Products</a>
+        </div>
+    {% empty %}
+        <p>No stores available yet.</p>
+    {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'store/base.html' %}
+{% block content %}
+    <h1>{{ store.name }}</h1>
+    <p>{{ store.description }}</p>
+    <hr>
+    <h2>Products</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+    {% for product in products %}
+        <div class="product-card">
+            <h3>{{ product.name }}</h3>
+            <p>R{{ product.price }}</p>
+            <p><small>In stock: {{ product.stock }}</small></p>
+            
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit" style="background: #4CAF50; color: white; padding: 5px 10px; border: none;">Add to Cart</button>
+            </form>
+            <br>
+            <a href="{% url 'leave_review' product.id %}">Leave Review</a>
+        </div>
+    {% empty %}
+        <p>No products in this store yet.</p>
+    {% endfor %}
+    </div>
+    <br>
+    <a href="{% url 'home' %}" class="button">Back to Stores</a>
+{% endblock %}
