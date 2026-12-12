@@ -1,5 +1,0 @@
-Django
-mysqlclient
-djangorestframework
-djangorestframework-xml
-requests
